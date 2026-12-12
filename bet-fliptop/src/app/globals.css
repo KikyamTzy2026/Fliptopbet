@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: dark; }
+
+body {
+  @apply bg-ink font-body text-bone antialiased;
+  font-size: 17px;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.04) 0 2px, rgba(0,0,0,.4) 2px 8px),
+    radial-gradient(ellipse at top, rgba(47,107,58,.18), transparent 60%);
+  background-attachment: fixed;
+}
+
+@layer components {
+  .marker { @apply font-display uppercase leading-[.95] tracking-wide; text-shadow: 2px 2px 0 rgba(0,0,0,.65); }
+  .torn {
+    clip-path: polygon(0 7px,4% 0,9% 6px,15% 1px,22% 7px,30% 0,38% 6px,46% 1px,55% 7px,63% 0,72% 6px,80% 1px,88% 7px,95% 0,100% 5px,100% 100%,0 100%);
+  }
+  .panel { @apply rounded-lg border border-white/10 bg-black/55; }
+  .btn { @apply inline-flex min-h-[44px] items-center justify-center rounded-md px-5 py-2 font-semibold uppercase tracking-wider transition disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-red { @apply btn bg-flip-red text-white hover:bg-red-600; }
+  .btn-yellow { @apply btn bg-flip-yellow text-ink hover:brightness-110; }
+  .btn-ghost { @apply btn border border-white/25 text-bone hover:bg-white/10; }
+  .btn-sm { @apply min-h-[36px] px-3 py-1 text-sm; }
+  .input { @apply min-h-[44px] w-full rounded-md border border-white/20 bg-black/60 px-3 py-2 text-bone placeholder:text-bone/40 focus:border-flip-yellow focus:outline-none; }
+  .label { @apply mb-1 block text-sm text-bone/70; }
+}
+
+:focus-visible { outline: 2px solid #f4c21d; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
